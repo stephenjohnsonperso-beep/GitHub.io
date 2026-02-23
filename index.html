@@ -352,8 +352,8 @@
 
         <div style="background: rgba(255,255,255,0.06); border-radius: 14px; padding: 20px 16px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
           <div style="font-size: 11px; color: #a8b2d8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Coût direct réel</div>
-          <div id="calc-real" style="font-size: 26px; font-weight: 800; color: #4CAF50;">$57</div>
-          <div style="font-size: 11px; color: #666; margin-top: 4px;">Cloudflare + Hostinger + Zoho</div>
+          <div id="calc-real" style="font-size: 26px; font-weight: 800; color: #4CAF50;">$99/mo</div>
+          <div style="font-size: 11px; color: #666; margin-top: 4px;">($1,188/an) — services directs</div>
         </div>
 
         <div style="background: rgba(240,192,64,0.12); border-radius: 14px; padding: 20px 16px; text-align: center; border: 2px solid #f0c040;">
@@ -400,7 +400,7 @@
 </div>
 
 <script>
-  const REAL_COST = 57; // Cloudflare + Hostinger + Zoho per year
+  const REAL_COST = 99 * 12; // $99/month real cost
 
   function calcUpdate() {
     const monthly = parseFloat(document.getElementById('calc-input').value) || 0;
@@ -427,7 +427,7 @@
     const markup = monthly > 0 ? Math.round(((monthly - (REAL_COST / 12)) / (REAL_COST / 12)) * 100) : 0;
 
     document.getElementById('calc-current').textContent = fmt(annual);
-    document.getElementById('calc-real').textContent = fmt(REAL_COST);
+    document.getElementById('calc-real').innerHTML = '$99<span style="font-size:14px">/mo</span>';
     document.getElementById('calc-savings').textContent = fmt(savings);
     document.getElementById('calc-fee').textContent = fmt(fee);
     document.getElementById('calc-net1').textContent = fmt(net1);
